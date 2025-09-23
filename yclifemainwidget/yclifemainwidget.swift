@@ -1,6 +1,12 @@
 import WidgetKit
 import SwiftUI
 
+// Teacher 모델 (위젯용)
+struct Teacher: Codable {
+    let id: Int
+    let name: String
+}
+
 struct YclifeMainWidget: Widget {
     let kind: String = "YclifeMainWidget"
 
@@ -174,7 +180,7 @@ struct SmallWidgetView: View {
         VStack(alignment: .leading, spacing: 6) {
             // Header
             HStack {
-                Text("\(entry.grade)학년 \(entry.classNumber)반")
+                Text(getTeacherDisplayName())
                     .font(.caption)
                     .foregroundColor(.blue)
                 Spacer()
@@ -266,7 +272,7 @@ struct NextClassMediumView: View {
         HStack(spacing: 12) {
             // Left side - Class info
             VStack(alignment: .leading, spacing: 4) {
-                Text("\(entry.grade)학년 \(entry.classNumber)반")
+                Text(getTeacherDisplayName())
                     .font(.caption)
                     .foregroundColor(.blue)
                 
@@ -335,7 +341,7 @@ struct PEMediumWidgetView: View {
         HStack(spacing: 16) {
             // Left side - PE info
             VStack(alignment: .leading, spacing: 8) {
-                Text("\(entry.grade)학년 \(entry.classNumber)반")
+                Text(getTeacherDisplayName())
                     .font(.caption)
                     .foregroundColor(.blue)
                 
@@ -455,7 +461,7 @@ struct DailyScheduleView: View {
                 
                 Spacer()
                 
-                Text("\(entry.grade)학년 \(entry.classNumber)반")
+                Text(getTeacherDisplayName())
                     .font(.subheadline)
                     .foregroundColor(.secondary)
             }
@@ -533,6 +539,54 @@ struct ScheduleRowView: View {
 }
 
 // MARK: - Helper Functions
+private func getTeacherDisplayName() -> String {
+    let sharedDefaults = SharedUserDefaults.shared.userDefaults
+    
+    // 디버깅을 위한 로그
+    let teacherName = sharedDefaults.string(forKey: "selectedTeacherName")
+    let grade = sharedDefaults.integer(forKey: "defaultGrade")
+    print("🔍 위젯 디버그: teacherName=\(teacherName ?? "nil"), grade=\(grade)")
+    
+    if let teacherName = teacherName, !teacherName.isEmpty {
+        return "\(teacherName)T"
+    } else {
+        // fallback: API에서 선생님 이름 가져오기 시도
+        if grade > 0 {
+            return getTeacherNameFromAPI(teacherId: grade)
+        } else {
+            return "선생님"
+        }
+    }
+}
+
+private func getTeacherNameFromAPI(teacherId: Int) -> String {
+    // 동기적으로 API 호출 (위젯에서는 비동기 불가)
+    let semaphore = DispatchSemaphore(value: 0)
+    var teacherName = "선생님 \(teacherId)"
+    
+    guard let url = URL(string: "https://comsiteacher.helgisnw.me/teachers") else {
+        return teacherName
+    }
+    
+    URLSession.shared.dataTask(with: url) { data, response, error in
+        defer { semaphore.signal() }
+        
+        guard let data = data,
+              let teachers = try? JSONDecoder().decode([Teacher].self, from: data),
+              let teacher = teachers.first(where: { $0.id == teacherId }) else {
+            return
+        }
+        
+        teacherName = "\(teacher.name)T"
+        print("🔍 API에서 선생님 이름 가져오기 성공: \(teacher.name)")
+    }.resume()
+    
+    // 최대 2초 대기
+    _ = semaphore.wait(timeout: .now() + 2.0)
+    
+    return teacherName
+}
+
 private func weekdayString(_ weekday: Int) -> String {
     switch weekday {
     case 1: return "일"

@@ -863,7 +863,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlifeteacher" */;
+			buildConfigurationList = 0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlife" */;
 			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -1630,7 +1630,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlifeteacher" */ = {
+		0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlife" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0969EFF62C2A7C05002C4F44 /* Debug */,

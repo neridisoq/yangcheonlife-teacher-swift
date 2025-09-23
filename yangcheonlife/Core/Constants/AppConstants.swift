@@ -27,6 +27,7 @@ public struct AppConstants {
     public struct UserDefaultsKeys {
         public static let defaultGrade = "defaultGrade"
         public static let defaultClass = "defaultClass"
+        public static let selectedTeacherName = "selectedTeacherName"
         public static let notificationsEnabled = "notificationsEnabled"
         public static let physicalEducationAlertEnabled = "physicalEducationAlertEnabled"
         public static let physicalEducationAlertTime = "physicalEducationAlertTime"

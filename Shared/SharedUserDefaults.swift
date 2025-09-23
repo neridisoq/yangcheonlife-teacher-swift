@@ -45,11 +45,15 @@ public class SharedUserDefaults {
         // 학년/반 정보 동기화
         let grade = standardDefaults.integer(forKey: AppConstants.UserDefaultsKeys.defaultGrade)
         let classNumber = standardDefaults.integer(forKey: AppConstants.UserDefaultsKeys.defaultClass)
+        let teacherName = standardDefaults.string(forKey: AppConstants.UserDefaultsKeys.selectedTeacherName)
         
         userDefaults.set(grade, forKey: AppConstants.UserDefaultsKeys.defaultGrade)
         userDefaults.set(classNumber, forKey: AppConstants.UserDefaultsKeys.defaultClass)
+        if let teacherName = teacherName {
+            userDefaults.set(teacherName, forKey: AppConstants.UserDefaultsKeys.selectedTeacherName)
+        }
         
-        print("📱 App → Widget 데이터 동기화: 학년=\(grade), 반=\(classNumber)")
+        print("📱 App → Widget 데이터 동기화: 학년=\(grade), 반=\(classNumber), 선생님=\(teacherName ?? "없음")")
         
         // 탐구 과목 선택 정보 동기화
         let defaults = UserDefaults.standard

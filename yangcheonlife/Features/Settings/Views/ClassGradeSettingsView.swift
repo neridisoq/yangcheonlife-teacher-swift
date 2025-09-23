@@ -21,6 +21,23 @@ struct ClassGradeSettingsView: View {
                 UserDefaults.standard.set(newValue, forKey: "defaultGrade")
                 UserDefaults.standard.set(defaultClass, forKey: "defaultClass")
                 
+                // 선택된 선생님의 이름도 함께 저장
+                print("🔍 전체 선생님 목록: \(teacherService.teachers)")
+                print("🔍 선택된 grade ID: \(newValue)")
+                
+                if let selectedTeacher = teacherService.teachers.first(where: { $0.id == newValue }) {
+                    UserDefaults.standard.set(selectedTeacher.name, forKey: AppConstants.UserDefaultsKeys.selectedTeacherName)
+                    print("🔍 선생님 저장 성공: \(selectedTeacher.name)")
+                } else {
+                    print("🔍 선생님을 찾을 수 없음. teachers 배열이 비어있거나 ID가 맞지 않음")
+                }
+                
+                // SharedUserDefaults로 즉시 동기화
+                SharedUserDefaults.shared.synchronizeFromStandardUserDefaults()
+                
+                // 위젯 강제 새로고침
+                WidgetCenter.shared.reloadAllTimelines()
+                
                 // 스케줄 서비스에 새로고침 요청
                 Task {
                     await ScheduleService.shared.loadSchedule(
@@ -54,6 +71,18 @@ struct ClassGradeSettingsView: View {
         .onAppear {
             Task {
                 await teacherService.loadTeachers()
+                print("🔍 onAppear - 로드된 선생님 수: \(teacherService.teachers.count)")
+                print("🔍 onAppear - 현재 defaultGrade: \(defaultGrade)")
+                
+                // 현재 선택된 선생님의 이름이 저장되지 않았다면 저장
+                if let selectedTeacher = teacherService.teachers.first(where: { $0.id == defaultGrade }) {
+                    UserDefaults.standard.set(selectedTeacher.name, forKey: AppConstants.UserDefaultsKeys.selectedTeacherName)
+                    SharedUserDefaults.shared.synchronizeFromStandardUserDefaults()
+                    WidgetCenter.shared.reloadAllTimelines()
+                    print("🔍 앱 시작 시 선생님 이름 동기화 성공: \(selectedTeacher.name)")
+                } else {
+                    print("🔍 앱 시작 시 선생님을 찾을 수 없음")
+                }
             }
         }
         .onDisappear {
