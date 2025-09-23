@@ -1118,6 +1118,7 @@
 				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1125,7 +1126,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.NotificationServiceExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.NotificationServiceExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1147,6 +1148,7 @@
 				INFOPLIST_FILE = NotificationServiceExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = NotificationServiceExtension;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -1154,7 +1156,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.NotificationServiceExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.NotificationServiceExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -1305,7 +1307,9 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "로컬 네트워크에 접근하여 Wi-Fi 연결 상태를 확인합니다.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "앱이 백그라운드에서도 Wi-Fi 연결을 관리하기 위해 위치 권한이 필요합니다.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "숨겨진 Wi-Fi 네트워크에 연결하기 위해 위치 권한이 필요합니다.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Wi-Fi 연결을 위해 위치 정보가 필요합니다.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1317,7 +1321,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -1344,7 +1348,9 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "로컬 네트워크에 접근하여 Wi-Fi 연결 상태를 확인합니다.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "앱이 백그라운드에서도 Wi-Fi 연결을 관리하기 위해 위치 권한이 필요합니다.";
-				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "숨겨진 Wi-Fi 네트워크에 연결하기 위해 위치 권한이 필요합니다.";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Wi-Fi 연결을 위해 위치 정보가 필요합니다.";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -1356,7 +1362,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -1384,7 +1390,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifemainwidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifemainwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1413,7 +1419,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifemainwidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifemainwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1442,7 +1448,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifelockwidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifelockwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1471,7 +1477,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifelockwidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifelockwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1500,7 +1506,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifeliveactivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifeliveactivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1529,7 +1535,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifeliveactivity;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifeliveactivity;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1558,7 +1564,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifemealwidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifemealwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -1587,7 +1593,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlife.yclifemealwidget;
+				PRODUCT_BUNDLE_IDENTIFIER = com.helgisnw.yangcheonlifeteacher.yclifemealwidget;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;

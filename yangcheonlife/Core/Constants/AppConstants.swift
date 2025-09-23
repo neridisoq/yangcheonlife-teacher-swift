@@ -9,17 +9,17 @@ public struct AppConstants {
     struct App {
         static let name = "양천고 라이프"
         static let version = "4.0"
-        static let bundleIdentifier = "com.yangcheon.life"
+        static let bundleIdentifier = "com.helgisnw.yangcheonlifeteacher"
     }
     
     // MARK: - API 관련
     struct API {
-        static let baseURL = "https://comsi.helgisnw.me"
+        static let baseURL = "https://comsiteacher.helgisnw.me"
         static let mealURL = "https://meal.helgisnw.com"
         
         /// 시간표 API URL 생성
         static func scheduleURL(grade: Int, classNumber: Int) -> String {
-            return "\(baseURL)/\(grade)/\(classNumber)"
+            return "\(baseURL)/\(grade)"
         }
     }
     
@@ -76,7 +76,7 @@ public struct AppConstants {
     
     // MARK: - 위젯 관련
     struct Widget {
-        static let groupIdentifier = "group.com.yangcheon.life"
+        static let groupIdentifier = "group.com.helgisnw.yangcheonlifeteacher"
         static let refreshInterval: TimeInterval = 600 // 10분
     }
     

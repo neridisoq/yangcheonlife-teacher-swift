@@ -25,7 +25,6 @@ struct ScheduleTabView: View {
                 scheduleHeader
                 
                 // 시간표 정보 표시
-                scheduleInfoSection
                 Spacer().frame(height: 10) // 시간표 정보와 WiFi 제안 섹션 사이 간격 추가
                 
                 
@@ -86,19 +85,6 @@ struct ScheduleTabView: View {
                 loadScheduleData()
             }
             .fixedSize()
-
-            Picker(NSLocalizedString("Class", comment: ""), selection: $viewModel.displayClass) {
-                ForEach(AppConstants.School.classes, id: \.self) { classNumber in
-                    Text(String(format: NSLocalizedString("ClassP", comment: ""), classNumber))
-                        .font(.system(size: 13, weight: .medium))
-                        .tag(classNumber)
-                }
-            }
-            .pickerStyle(MenuPickerStyle())
-            .onChange(of: viewModel.displayClass) { _ in
-                loadScheduleData()
-            }
-            .fixedSize()
             
             Button(action: {
                 Task {
@@ -122,28 +108,6 @@ struct ScheduleTabView: View {
         .padding(.horizontal)
     }
     
-    /// 시간표 정보 섹션
-    @ViewBuilder
-    private var scheduleInfoSection: some View {
-        if viewModel.showDifferentGradeClassInfo {
-            VStack(spacing: 8) {
-                HStack {
-                    Image(systemName: "info.circle")
-                        .foregroundColor(.infoColor)
-                    Text(String(format: NSLocalizedString(LocalizationKeys.currentDisplay, comment: ""), viewModel.displayGrade, viewModel.displayClass, viewModel.actualGrade, viewModel.actualClass))
-                        .captionStyle()
-                    Spacer()
-                }
-                
-                Button(NSLocalizedString(LocalizationKeys.setNotificationForThisSchedule, comment: "")) {
-                    updateNotificationSettings()
-                }
-                .secondaryButtonStyle()
-            }
-            .appPadding()
-        }
-    }
-    
     /// WiFi 연결 제안 섹션
     @ViewBuilder
     private var wifiConnectionSection: some View {
@@ -159,37 +123,21 @@ struct ScheduleTabView: View {
                         switch currentStatus {
                         case .inClass(_):
                             // 아침자습이나 점심자습이면 수업 중이라는 표현을 사용하지 않음
-                            if currentClass.subject == "아침자습" || currentClass.subject == "점심시간" {
-                                Text("\(viewModel.getDisplaySubject(for: currentClass))")
-                                    .bodyStyle()
-                            } else {
-                                Text(String(format: NSLocalizedString(LocalizationKeys.currentInClass, comment: ""), viewModel.getDisplaySubject(for: currentClass)))
-                                    .bodyStyle()
-                            }
+                            
+                            Text(String(format: NSLocalizedString(LocalizationKeys.currentInClass, comment: ""), viewModel.getDisplaySubject(for: currentClass)))
+                                .bodyStyle()
+                            
                         case .breakTime(_):
                             Text(String(format: NSLocalizedString(LocalizationKeys.breakTimeNext, comment: ""), viewModel.getDisplaySubject(for: currentClass)))
                                 .bodyStyle()
-                        case .lunchTime:
-                            // 점심자습 시간이면 다른 표시 방식 사용
-                            if currentClass.subject == "점심시간" {
-                                Text("\(viewModel.getDisplaySubject(for: currentClass))")
-                                    .bodyStyle()
-                            } else {
-                                Text(String(format: NSLocalizedString(LocalizationKeys.lunchTimeNext, comment: ""), viewModel.getDisplaySubject(for: currentClass)))
-                                    .bodyStyle()
-                            }
                         case .preClass(_):
                             Text(String(format: NSLocalizedString(LocalizationKeys.preClassTime, comment: ""), viewModel.getDisplaySubject(for: currentClass)))
                                 .bodyStyle()
                         default:
                             // 아침자습이나 점심자습이면 수업 중이라는 표현을 사용하지 않음
-                            if currentClass.subject == "아침자습" || currentClass.subject == "점심시간" {
-                                Text("\(viewModel.getDisplaySubject(for: currentClass))")
-                                    .bodyStyle()
-                            } else {
-                                Text(String(format: NSLocalizedString(LocalizationKeys.currentInClass, comment: ""), viewModel.getDisplaySubject(for: currentClass)))
-                                    .bodyStyle()
-                            }
+                            Text(String(format: NSLocalizedString(LocalizationKeys.currentInClass, comment: ""), viewModel.getDisplaySubject(for: currentClass)))
+                                .bodyStyle()
+                            
                         }
                         
                         let displayClassroom = viewModel.getDisplayClassroom(for: currentClass)

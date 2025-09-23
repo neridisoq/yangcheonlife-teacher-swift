@@ -6,7 +6,7 @@
 	<string>development</string>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.com.helgisnw.yangcheonlife</string>
+		<string>group.com.helgisnw.yangcheonlifeteacher</string>
 	</array>
 </dict>
 </plist>
