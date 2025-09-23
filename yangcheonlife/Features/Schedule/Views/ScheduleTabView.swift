@@ -74,10 +74,10 @@ struct ScheduleTabView: View {
     private var scheduleHeader: some View {
         HStack(spacing: 8) {
             Picker(NSLocalizedString("Grade", comment: ""), selection: $viewModel.displayGrade) {
-                ForEach(AppConstants.School.grades, id: \.self) { grade in
-                    Text(String(format: NSLocalizedString("GradeP", comment: ""), grade))
+                ForEach(viewModel.teachers, id: \.self) { teacher in
+                    Text("\(teacher.id) \(teacher.name)T")
                         .font(.system(size: 13, weight: .medium))
-                        .tag(grade)
+                        .tag(teacher.id)
                 }
             }
             .pickerStyle(MenuPickerStyle())

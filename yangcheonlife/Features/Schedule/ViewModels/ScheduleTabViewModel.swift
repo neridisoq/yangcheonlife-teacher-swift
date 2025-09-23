@@ -11,6 +11,7 @@ class ScheduleTabViewModel: ObservableObject {
     @Published var suggestedWiFiConnection: WiFiConnectionType?
     @Published var cellBackgroundColor: Color = .currentPeriodBackground
     @Published var isWifiSuggestionEnabled: Bool = true
+    @Published var teachers: [Teacher] = []
     
     // MARK: - Computed Properties
     var actualGrade: Int {
@@ -31,6 +32,7 @@ class ScheduleTabViewModel: ObservableObject {
     // MARK: - Private Properties
     private let userDefaults = UserDefaults.standard
     private let wifiService = WiFiService.shared
+    private let teacherService = TeacherService.shared
     private var cancellables = Set<AnyCancellable>()
     
     // MARK: - Timer for periodic updates (1분 간격으로 변경)
@@ -41,6 +43,7 @@ class ScheduleTabViewModel: ObservableObject {
         setupInitialValues()
         loadCellBackgroundColor()
         setupColorChangeNotification()
+        loadTeachers()
     }
     
     deinit {
@@ -250,5 +253,15 @@ class ScheduleTabViewModel: ObservableObject {
                 }
             }
             .store(in: &cancellables)
+    }
+    
+    /// 선생님 목록 로드
+    private func loadTeachers() {
+        Task {
+            await teacherService.loadTeachers()
+            await MainActor.run {
+                self.teachers = teacherService.teachers
+            }
+        }
     }
 }

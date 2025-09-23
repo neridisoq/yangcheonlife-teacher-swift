@@ -67,6 +67,13 @@
 		098ED0B42DE74B1D0036C2CE /* ScheduleModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1A8F2DE2D604005E29E4 /* ScheduleModels.swift */; };
 		098ED0B62DE7ECD90036C2CE /* iCloudSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 098ED0B52DE7ECD90036C2CE /* iCloudSyncService.swift */; };
 		0999C1A62D7FAA5B00DDB78D /* comsi.helgisnw.metestfile.json in Resources */ = {isa = PBXBuildFile; fileRef = 0999C1A52D7FAA4600DDB78D /* comsi.helgisnw.metestfile.json */; };
+		09ADFC3B2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
+		09ADFC3C2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
+		09ADFC3D2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
+		09ADFC3E2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
+		09ADFC3F2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
+		09ADFC402E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
+		09ADFC422E82552D00235C23 /* TeacherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC412E82552D00235C23 /* TeacherService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -189,6 +196,8 @@
 		098ED0B52DE7ECD90036C2CE /* iCloudSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iCloudSyncService.swift; sourceTree = "<group>"; };
 		0999C1A42D7FA81A00DDB78D /* yclifewidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = yclifewidgetExtension.entitlements; sourceTree = "<group>"; };
 		0999C1A52D7FAA4600DDB78D /* comsi.helgisnw.metestfile.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = comsi.helgisnw.metestfile.json; sourceTree = "<group>"; };
+		09ADFC3A2E8254F700235C23 /* Teacher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Teacher.swift; sourceTree = "<group>"; };
+		09ADFC412E82552D00235C23 /* TeacherService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeacherService.swift; sourceTree = "<group>"; };
 		15D6641FCA23D26ED23BBACB /* Pods_yangcheonlife.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_yangcheonlife.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E29F6B1E28DC3385C5825090 /* Pods-yangcheonlife.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-yangcheonlife.release.xcconfig"; path = "Target Support Files/Pods-yangcheonlife/Pods-yangcheonlife.release.xcconfig"; sourceTree = "<group>"; };
 		E86773E9C248836C982187EA /* Pods-yangcheonlife.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-yangcheonlife.debug.xcconfig"; path = "Target Support Files/Pods-yangcheonlife/Pods-yangcheonlife.debug.xcconfig"; sourceTree = "<group>"; };
@@ -425,6 +434,7 @@
 		094B1A912DE2D604005E29E4 /* Models */ = {
 			isa = PBXGroup;
 			children = (
+				09ADFC3A2E8254F700235C23 /* Teacher.swift */,
 				094B1A8F2DE2D604005E29E4 /* ScheduleModels.swift */,
 				094B1A902DE2D604005E29E4 /* WiFiModels.swift */,
 			);
@@ -434,6 +444,7 @@
 		094B1A962DE2D604005E29E4 /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				09ADFC412E82552D00235C23 /* TeacherService.swift */,
 				098ED0B52DE7ECD90036C2CE /* iCloudSyncService.swift */,
 				098ED0162DE6D59F0036C2CE /* LiveActivityManager.swift */,
 				098ECF632DE6C0D40036C2CE /* FirebaseService.swift */,
@@ -984,6 +995,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				0925B37F2DF90887000D18BB /* AppConstants.swift in Sources */,
+				09ADFC3B2E8254F700235C23 /* Teacher.swift in Sources */,
 				0925B2F12DF906CE000D18BB /* ScheduleModels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -995,9 +1007,11 @@
 				0969F01E2C2A843C002C4F44 /* AppDelegate.swift in Sources */,
 				0969EFF02C2A7C04002C4F44 /* ContentView.swift in Sources */,
 				094B1A9A2DE2D604005E29E4 /* TimeUtility.swift in Sources */,
+				09ADFC422E82552D00235C23 /* TeacherService.swift in Sources */,
 				094B1A9B2DE2D604005E29E4 /* AppConstants.swift in Sources */,
 				094B1A9C2DE2D604005E29E4 /* NotificationService.swift in Sources */,
 				098ED0B62DE7ECD90036C2CE /* iCloudSyncService.swift in Sources */,
+				09ADFC3C2E8254F700235C23 /* Teacher.swift in Sources */,
 				094B1AD32DE2D64C005E29E4 /* Collection+Extension.swift in Sources */,
 				094B1AD42DE2D64C005E29E4 /* Color+Extension.swift in Sources */,
 				094B1AD52DE2D64C005E29E4 /* View+Extension.swift in Sources */,
@@ -1030,6 +1044,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				098ECF9C2DE6C9B10036C2CE /* AppConstants.swift in Sources */,
+				09ADFC3F2E8254F700235C23 /* Teacher.swift in Sources */,
 				098ECF9B2DE6C9A00036C2CE /* ScheduleModels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1039,6 +1054,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				098ECF9E2DE6C9D50036C2CE /* AppConstants.swift in Sources */,
+				09ADFC3E2E8254F700235C23 /* Teacher.swift in Sources */,
 				098ECF9D2DE6C9CD0036C2CE /* ScheduleModels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1047,6 +1063,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				09ADFC402E8254F700235C23 /* Teacher.swift in Sources */,
 				098ECFE02DE6D1FE0036C2CE /* ScheduleModels.swift in Sources */,
 				098ECFDF2DE6D1EC0036C2CE /* AppConstants.swift in Sources */,
 				098ED0192DE6D5DE0036C2CE /* TimeUtility.swift in Sources */,
@@ -1058,6 +1075,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				098ED0B32DE74B020036C2CE /* AppConstants.swift in Sources */,
+				09ADFC3D2E8254F700235C23 /* Teacher.swift in Sources */,
 				098ED0B42DE74B1D0036C2CE /* ScheduleModels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
