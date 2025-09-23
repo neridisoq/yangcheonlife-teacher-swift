@@ -4,7 +4,7 @@
 "Class" = "Class";
 "ClassP" = "Class %d";
 "Meal" = "Meal";
-"ClassSettings" = "Grade & Class Settings";
+"ClassSettings" = "Teacher Settings";
 "SubjectSelection" = "Subject Selection (2nd Grade)";
 "ColorPicker" = "Highlight Color for Current Period";
 "Privacy Policy" = "Privacy Policy";
@@ -36,7 +36,7 @@
 "Stop" = "Stop";
 "iOS Version Required" = "Available on iOS 18.0 and later";
 "Basic Settings" = "Basic Settings";
-"Grade Class Settings" = "Grade & Class Settings";
+"Grade Class Settings" = "Teacher Settings";
 "Subject Selection" = "Subject Selection";
 "WiFi Connection" = "School WiFi Connection";
 "WiFi Suggestion" = "WiFi Suggestion Feature";

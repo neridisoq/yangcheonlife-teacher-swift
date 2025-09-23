@@ -7,22 +7,55 @@ struct ClassGradeSettingsView: View {
     @Binding var defaultGrade: Int
     @Binding var defaultClass: Int
     @Binding var notificationsEnabled: Bool
+    @StateObject private var teacherService = TeacherService.shared
 
     var body: some View {
         Form {
-            Picker(NSLocalizedString("Grade", comment: ""), selection: $defaultGrade) {
-                ForEach(1..<4) { grade in
-                    Text(String(format: NSLocalizedString("GradeP", comment: ""), grade)).tag(grade)
+            Picker("선생님 설정", selection: $defaultGrade) {
+                ForEach(teacherService.teachers, id: \.self) { teacher in
+                    Text("\(teacher.id) \(teacher.name)T").tag(teacher.id)
                 }
+            }
+            .onChange(of: defaultGrade) { newValue in
+                // 값이 변경될 때마다 즉시 저장
+                UserDefaults.standard.set(newValue, forKey: "defaultGrade")
+                UserDefaults.standard.set(defaultClass, forKey: "defaultClass")
+                
+                // 스케줄 서비스에 새로고침 요청
+                Task {
+                    await ScheduleService.shared.loadSchedule(
+                        grade: newValue,
+                        classNumber: defaultClass,
+                        forceRefresh: true
+                    )
+                    
+                    if notificationsEnabled {
+                        await ScheduleService.shared.updateNotifications(
+                            grade: newValue,
+                            classNumber: defaultClass
+                        )
+                    }
+                }
+                
+                // 다른 뷰들에게 변경사항 알림
+                NotificationCenter.default.post(
+                    name: NSNotification.Name("GradeClassSettingsChanged"),
+                    object: nil,
+                    userInfo: ["grade": newValue, "class": defaultClass]
+                )
+                
+                // 위젯 업데이트
+                SharedUserDefaults.shared.synchronizeFromStandardUserDefaults()
+                WidgetCenter.shared.reloadAllTimelines()
             }
             
-            Picker(NSLocalizedString("Class", comment: ""), selection: $defaultClass) {
-                ForEach(1..<12) { classNumber in
-                    Text(String(format: NSLocalizedString("ClassP", comment: ""), classNumber)).tag(classNumber)
-                }
-            }
         }
         .navigationBarTitle(NSLocalizedString("ClassSettings", comment: ""), displayMode: .inline)
+        .onAppear {
+            Task {
+                await teacherService.loadTeachers()
+            }
+        }
         .onDisappear {
             let _ = UserDefaults.standard.integer(forKey: "defaultGrade")
             let _ = UserDefaults.standard.integer(forKey: "defaultClass")
@@ -54,6 +87,6 @@ struct ClassGradeSettingsView_Previews: PreviewProvider {
             .environmentObject(ScheduleService.shared)
             .environmentObject(NotificationService.shared)
         }
-        .previewDisplayName("학년/반 설정")
+        .previewDisplayName("선생님 설정")
     }
 }

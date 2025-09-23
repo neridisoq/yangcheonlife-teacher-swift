@@ -4,7 +4,7 @@
 "Class" = "クラス";
 "ClassP" = "%d組";
 "Meal" = "給食";
-"ClassSettings" = "学年・クラス設定";
+"ClassSettings" = "先生設定";
 "SubjectSelection" = "選択科目選択（2年生）";
 "ColorPicker" = "現在の時間のハイライトカラー";
 "Privacy Policy" = "プライバシーポリシー";
@@ -35,7 +35,7 @@
 "Stop" = "停止する";
 "iOS Version Required" = "iOS 18.0以降で利用可能";
 "Basic Settings" = "基本設定";
-"Grade Class Settings" = "学年およびクラスの設定";
+"Grade Class Settings" = "先生設定";
 "Subject Selection" = "科目の選択";
 "WiFi Connection" = "学校WiFi接続";
 "WiFi Suggestion" = "WiFi提案機能";

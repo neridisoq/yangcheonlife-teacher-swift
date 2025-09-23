@@ -12,17 +12,17 @@ class iCloudSyncService: ObservableObject {
     
     // MARK: - Sync Keys
     struct SyncKeys {
-        static let defaultGrade = "sync_defaultGrade"
-        static let defaultClass = "sync_defaultClass"
-        static let notificationsEnabled = "sync_notificationsEnabled"
-        static let physicalEducationAlertEnabled = "sync_physicalEducationAlertEnabled"
-        static let physicalEducationAlertTime = "sync_physicalEducationAlertTime"
-        static let wifiSuggestionEnabled = "sync_wifiSuggestionEnabled"
-        static let cellBackgroundColor = "sync_cellBackgroundColor"
+        static let defaultGrade = "teacher_sync_defaultGrade"
+        static let defaultClass = "teacher_sync_defaultClass"
+        static let notificationsEnabled = "teacher_sync_notificationsEnabled"
+        static let physicalEducationAlertEnabled = "teacher_sync_physicalEducationAlertEnabled"
+        static let physicalEducationAlertTime = "teacher_sync_physicalEducationAlertTime"
+        static let wifiSuggestionEnabled = "teacher_sync_wifiSuggestionEnabled"
+        static let cellBackgroundColor = "teacher_sync_cellBackgroundColor"
         
         // 탐구과목 선택은 동적으로 처리 (기존 로직 유지)
         static func selectedSubjectKey(for className: String) -> String {
-            return "sync_selected\(className)Subject"
+            return "teacher_sync_selected\(className)Subject"
         }
     }
     
@@ -74,6 +74,13 @@ class iCloudSyncService: ObservableObject {
     
     /// iCloud에서 로컬로 설정값 복원
     func syncFromiCloud() {
+        // Bundle ID 체크 - 교사용 앱이 아니면 동기화하지 않음
+        guard let bundleId = Bundle.main.bundleIdentifier,
+              bundleId.contains("yangcheonlifeteacher") else {
+            print("⚠️ Bundle ID 확인: 교사용 앱이 아니므로 iCloud 동기화 건너뜀")
+            return
+        }
+        
         let userDefaults = UserDefaults.standard
         
         // 기본 설정값들
@@ -144,6 +151,13 @@ class iCloudSyncService: ObservableObject {
     
     /// 변경된 키들 처리
     private func handleChangedKeys(_ changedKeys: [String]) {
+        // Bundle ID 체크 - 교사용 앱이 아니면 처리하지 않음
+        guard let bundleId = Bundle.main.bundleIdentifier,
+              bundleId.contains("yangcheonlifeteacher") else {
+            print("⚠️ Bundle ID 확인: 교사용 앱이 아니므로 iCloud 변경사항 처리 건너뜀")
+            return
+        }
+        
         let userDefaults = UserDefaults.standard
         
         for key in changedKeys {
@@ -225,6 +239,13 @@ class iCloudSyncService: ObservableObject {
     
     /// 모든 탐구과목 선택사항 복원 (기존 로직)
     private func restoreAllSubjectSelections() {
+        // Bundle ID 체크 - 교사용 앱이 아니면 복원하지 않음
+        guard let bundleId = Bundle.main.bundleIdentifier,
+              bundleId.contains("yangcheonlifeteacher") else {
+            print("⚠️ Bundle ID 확인: 교사용 앱이 아니므로 탐구과목 복원 건너뜀")
+            return
+        }
+        
         // iCloud에서 모든 sync_selected*Subject 키를 찾아서 복원
         let allSyncKeys = Array(keyValueStore.dictionaryRepresentation.keys)
         let subjectSyncKeys = allSyncKeys.filter { $0.hasPrefix("sync_selected") && $0.hasSuffix("Subject") }

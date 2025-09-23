@@ -4,7 +4,7 @@ public class SharedUserDefaults {
     public static let shared = SharedUserDefaults()
     
     // App Group 이름
-    private let suiteName = "group.com.helgisnw.yangcheonlife"
+    private let suiteName = "group.com.helgisnw.yangcheonlifeteacher"
     public let userDefaults: UserDefaults
     
     private init() {
@@ -33,6 +33,13 @@ public class SharedUserDefaults {
     // 기존 앱의 UserDefaults에서 위젯용 공유 UserDefaults로 데이터 복사
     // 기존 앱의 UserDefaults에서 위젯용 공유 UserDefaults로 데이터 복사
     public func synchronizeFromStandardUserDefaults() {
+        // Bundle ID 체크 - 교사용 앱이 아니면 동기화하지 않음
+        guard let bundleId = Bundle.main.bundleIdentifier,
+              bundleId.contains("yangcheonlifeteacher") else {
+            print("⚠️ Bundle ID 확인: 교사용 앱이 아니므로 동기화 건너뜀")
+            return
+        }
+        
         let standardDefaults = UserDefaults.standard
         
         // 학년/반 정보 동기화

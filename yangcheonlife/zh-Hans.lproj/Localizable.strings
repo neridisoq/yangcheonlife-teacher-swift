@@ -4,7 +4,7 @@
 "Class" = "班级";
 "ClassP" = "%d班";
 "Meal" = "餐食";
-"ClassSettings" = "年级和班级设置";
+"ClassSettings" = "老师设置";
 "SubjectSelection" = "探究科目选择（高二）";
 "ColorPicker" = "当前课程高亮颜色";
 "Privacy Policy" = "隐私政策";
@@ -36,7 +36,7 @@
 "Stop" = "停止";
 "iOS Version Required" = "仅支持 iOS 18.0 及以上版本";
 "Basic Settings" = "基础设置";
-"Grade Class Settings" = "年级与班级设置";
+"Grade Class Settings" = "老师设置";
 "Subject Selection" = "科目选择";
 "WiFi Connection" = "连接学校WiFi";
 "WiFi Suggestion" = "WiFi建议功能";

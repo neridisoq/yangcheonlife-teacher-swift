@@ -29,7 +29,6 @@
 		094B1AC72DE2D623005E29E4 /* ScheduleTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1AAE2DE2D623005E29E4 /* ScheduleTabViewModel.swift */; };
 		094B1AC82DE2D623005E29E4 /* SettingsTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1AB42DE2D623005E29E4 /* SettingsTabViewModel.swift */; };
 		094B1AC92DE2D623005E29E4 /* SettingsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1AB82DE2D623005E29E4 /* SettingsTabView.swift */; };
-		094B1ACA2DE2D623005E29E4 /* SubjectSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1AB92DE2D623005E29E4 /* SubjectSelectionView.swift */; };
 		094B1AD32DE2D64C005E29E4 /* Collection+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1ACE2DE2D64C005E29E4 /* Collection+Extension.swift */; };
 		094B1AD42DE2D64C005E29E4 /* Color+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1ACF2DE2D64C005E29E4 /* Color+Extension.swift */; };
 		094B1AD52DE2D64C005E29E4 /* View+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 094B1AD02DE2D64C005E29E4 /* View+Extension.swift */; };
@@ -161,7 +160,6 @@
 		094B1AB62DE2D623005E29E4 /* AdvancedSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdvancedSettingsView.swift; sourceTree = "<group>"; };
 		094B1AB72DE2D623005E29E4 /* ClassGradeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassGradeSettingsView.swift; sourceTree = "<group>"; };
 		094B1AB82DE2D623005E29E4 /* SettingsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsTabView.swift; sourceTree = "<group>"; };
-		094B1AB92DE2D623005E29E4 /* SubjectSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubjectSelectionView.swift; sourceTree = "<group>"; };
 		094B1ABD2DE2D623005E29E4 /* WiFiConnectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WiFiConnectionView.swift; sourceTree = "<group>"; };
 		094B1ACB2DE2D64C005E29E4 /* InitialSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InitialSetupView.swift; sourceTree = "<group>"; };
 		094B1ACC2DE2D64C005E29E4 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
@@ -539,7 +537,6 @@
 				094B1AB62DE2D623005E29E4 /* AdvancedSettingsView.swift */,
 				094B1AB72DE2D623005E29E4 /* ClassGradeSettingsView.swift */,
 				094B1AB82DE2D623005E29E4 /* SettingsTabView.swift */,
-				094B1AB92DE2D623005E29E4 /* SubjectSelectionView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1034,7 +1031,6 @@
 				094B1AC72DE2D623005E29E4 /* ScheduleTabViewModel.swift in Sources */,
 				094B1AC82DE2D623005E29E4 /* SettingsTabViewModel.swift in Sources */,
 				094B1AC92DE2D623005E29E4 /* SettingsTabView.swift in Sources */,
-				094B1ACA2DE2D623005E29E4 /* SubjectSelectionView.swift in Sources */,
 				0969EFEE2C2A7C04002C4F44 /* yangcheonlifeApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1312,6 +1308,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = yangcheonlife/yangcheonlife.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 7;
@@ -1321,7 +1318,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = yangcheonlife/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "양천고 라이프";
+				INFOPLIST_KEY_CFBundleDisplayName = "양천고 라이프(교사용)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "로컬 네트워크에 접근하여 Wi-Fi 연결 상태를 확인합니다.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "앱이 백그라운드에서도 Wi-Fi 연결을 관리하기 위해 위치 권한이 필요합니다.";
@@ -1353,6 +1350,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = yangcheonlife/yangcheonlife.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 7;
@@ -1362,7 +1360,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = yangcheonlife/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "양천고 라이프";
+				INFOPLIST_KEY_CFBundleDisplayName = "양천고 라이프(교사용)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.education";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "로컬 네트워크에 접근하여 Wi-Fi 연결 상태를 확인합니다.";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "앱이 백그라운드에서도 Wi-Fi 연결을 관리하기 위해 위치 권한이 필요합니다.";
@@ -1567,6 +1565,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = yclifemealwidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -1596,6 +1595,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_ALLOW_ENTITLEMENTS_MODIFICATION = YES;
 				CODE_SIGN_ENTITLEMENTS = yclifemealwidgetExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;

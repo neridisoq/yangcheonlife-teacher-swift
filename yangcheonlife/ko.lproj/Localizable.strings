@@ -4,7 +4,7 @@
 "Class" = "반";
 "ClassP" = "%d반";
 "Meal" = "급식";
-"ClassSettings" = "학년 반 설정";
+"ClassSettings" = "선생님 설정";
 "SubjectSelection" = "탐구 과목 선택 (2학년)";
 "ColorPicker" = "현재 시간 강조 색";
 "Privacy Policy" = "개인정보처리방침";
@@ -35,7 +35,7 @@
 "Stop" = "중지하기";
 "iOS Version Required" = "iOS 18.0 이상에서 사용 가능";
 "Basic Settings" = "기본 설정";
-"Grade Class Settings" = "학년 및 반 설정";
+"Grade Class Settings" = "선생님 설정";
 "Subject Selection" = "탐구/기초 과목 선택";
 "WiFi Connection" = "학교 WiFi 연결";
 "WiFi Suggestion" = "WiFi 제안 기능";

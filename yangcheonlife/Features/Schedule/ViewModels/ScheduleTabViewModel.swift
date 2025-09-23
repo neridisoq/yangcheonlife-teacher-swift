@@ -43,6 +43,7 @@ class ScheduleTabViewModel: ObservableObject {
         setupInitialValues()
         loadCellBackgroundColor()
         setupColorChangeNotification()
+        setupGradeClassChangeNotification()
         loadTeachers()
     }
     
@@ -250,6 +251,23 @@ class ScheduleTabViewModel: ObservableObject {
             .sink { [weak self] _ in
                 DispatchQueue.main.async {
                     self?.loadCellBackgroundColor()
+                }
+            }
+            .store(in: &cancellables)
+    }
+    
+    /// 학년/반 설정 변경 알림 설정
+    private func setupGradeClassChangeNotification() {
+        NotificationCenter.default.publisher(for: NSNotification.Name("GradeClassSettingsChanged"))
+            .sink { [weak self] notification in
+                DispatchQueue.main.async {
+                    if let userInfo = notification.userInfo,
+                       let grade = userInfo["grade"] as? Int,
+                       let classNumber = userInfo["class"] as? Int {
+                        self?.displayGrade = grade
+                        self?.displayClass = classNumber
+                        self?.setupInitialValues() // 설정 다시 로드
+                    }
                 }
             }
             .store(in: &cancellables)

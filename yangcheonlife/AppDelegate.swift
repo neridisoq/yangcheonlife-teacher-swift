@@ -62,7 +62,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     // 백그라운드 작업 등록
     private func registerBackgroundTasks() {
         // 백그라운드 위젯 업데이트 작업 등록
-        BGTaskScheduler.shared.register(forTaskWithIdentifier: "com.helgisnw.yangcheonlife.widgetrefresh", using: nil) { task in
+        BGTaskScheduler.shared.register(forTaskWithIdentifier: "com.helgisnw.yangcheonlifeteacher.widgetrefresh", using: nil) { task in
             self.handleWidgetRefresh(task: task as! BGAppRefreshTask)
         }
     }
@@ -305,7 +305,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     
     // 백그라운드 위젯 및 Live Activity 업데이트 작업 스케줄링 (10분 고정)
     func scheduleWidgetRefresh() {
-        let request = BGAppRefreshTaskRequest(identifier: "com.helgisnw.yangcheonlife.widgetrefresh")
+        let request = BGAppRefreshTaskRequest(identifier: "com.helgisnw.yangcheonlifeteacher.widgetrefresh")
         
         // 강제로 10분마다 실행 (Live Activity 업데이트 포함)
         let interval: TimeInterval = 600  // 10분 고정
@@ -481,7 +481,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     
     /// Extension에서 보낸 대기 중인 Live Activity 이벤트 처리 (기존 로직 기반)
     private func checkAndHandlePendingLiveActivityEvents() {
-        let groupDefaults = UserDefaults(suiteName: "group.com.helgisnw.yangcheonlife")
+        let groupDefaults = UserDefaults(suiteName: "group.com.helgisnw.yangcheonlifeteacher")
         groupDefaults?.synchronize()
         
         guard let event = groupDefaults?.string(forKey: "pendingLiveActivityEvent") else {
@@ -543,7 +543,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     private func handlePendingLiveActivityStart() {
         print("📱 [AppDelegate] 대기 중인 Live Activity 확인 시작")
         
-        let groupDefaults = UserDefaults(suiteName: "group.com.helgisnw.yangcheonlife")
+        let groupDefaults = UserDefaults(suiteName: "group.com.helgisnw.yangcheonlifeteacher")
         
         // App Group UserDefaults 강제 동기화
         groupDefaults?.synchronize()
@@ -567,7 +567,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
             
             // Extension에서 저장했는데도 없다면 App Group 설정 문제일 수 있음
             print("📱 [AppDelegate] App Group 설정 확인:")
-            print("   - App Group Suite Name: group.com.helgisnw.yangcheonlife")
+            print("   - App Group Suite Name: group.com.helgisnw.yangcheonlifeteacher")
             print("   - UserDefaults 객체: \(groupDefaults != nil ? "생성됨" : "nil")")
             
             // 혹시 다른 키들이 있는지 확인
@@ -614,7 +614,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDele
     
     /// Extension에서 보낸 Live Activity 새로고침 신호 처리
     private func checkAndHandlePendingLiveActivityRefresh() {
-        let groupDefaults = UserDefaults(suiteName: "group.com.helgisnw.yangcheonlife")
+        let groupDefaults = UserDefaults(suiteName: "group.com.helgisnw.yangcheonlifeteacher")
         
         // 새로고침 신호 확인
         let hasPendingRefresh = groupDefaults?.bool(forKey: "pendingLiveActivityRefresh") ?? false

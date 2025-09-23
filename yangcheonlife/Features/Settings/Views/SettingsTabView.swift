@@ -17,7 +17,6 @@ struct SettingsTabView: View {
         NavigationView {
             List {
                 // Live Activity 제어 섹션
-                liveActivitySection
                 
                 // 기본 설정 섹션
                 basicSettingsSection
@@ -55,102 +54,7 @@ struct SettingsTabView: View {
     // MARK: - View Sections
     
     /// Live Activity 제어 섹션
-    @ViewBuilder
-    private var liveActivitySection: some View {
-        if #available(iOS 18.0, *) {
-            Section(NSLocalizedString(LocalizationKeys.liveActivity, comment: "")) {
-            VStack(spacing: 16) {
-                VStack(alignment: .leading, spacing: 8) {
-                    HStack {
-                        Text(NSLocalizedString(LocalizationKeys.liveActivityDisplay, comment: ""))
-                            .font(.title3)
-                            .fontWeight(.semibold)
-                        
-                        Spacer()
-                        
-                        if #available(iOS 18.0, *), viewModel.isLiveActivityRunning {
-                            HStack(spacing: 4) {
-                                Circle()
-                                    .fill(Color.green)
-                                    .frame(width: 8, height: 8)
-                                Text(NSLocalizedString(LocalizationKeys.running, comment: ""))
-                                    .font(.caption)
-                                    .fontWeight(.medium)
-                            }
-                            .foregroundColor(.green)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Color.green.opacity(0.15))
-                            .cornerRadius(8)
-                        }
-                    }
-                    
-                    Text(NSLocalizedString(LocalizationKeys.liveActivityDescription, comment: ""))
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                
-                if #available(iOS 18.0, *) {
-                    if !viewModel.isLiveActivityRunning {
-                        Button(action: {
-                            startLiveActivity()
-                        }) {
-                            HStack {
-                                Image(systemName: "play.circle.fill")
-                                    .font(.title3)
-                                Text(NSLocalizedString(LocalizationKeys.start, comment: ""))
-                                    .fontWeight(.semibold)
-                            }
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Color.orange)
-                            .cornerRadius(10)
-                        }
-                    } else {
-                        Button(action: {
-                            stopLiveActivity()
-                        }) {
-                            HStack {
-                                Image(systemName: "stop.circle.fill")
-                                    .font(.title3)
-                                Text(NSLocalizedString(LocalizationKeys.stop, comment: ""))
-                                    .fontWeight(.semibold)
-                            }
-                            .foregroundColor(.white)
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 12)
-                            .background(Color.red)
-                            .cornerRadius(10)
-                        }
-                    }
-                } else {
-                    VStack(spacing: 8) {
-                        Image(systemName: "exclamationmark.triangle")
-                            .font(.title2)
-                            .foregroundColor(.orange)
-                        Text(NSLocalizedString(LocalizationKeys.iosVersionRequired, comment: ""))
-                            .font(.footnote)
-                            .foregroundColor(.secondary)
-                            .multilineTextAlignment(.center)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 16)
-                    .background(Color.orange.opacity(0.1))
-                    .cornerRadius(10)
-                }
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 16)
-            .background(Color(.systemGray6))
-            .cornerRadius(12)
-        }
-        .listRowInsets(EdgeInsets())
-        .listRowBackground(Color.clear)
-        }
-    }
+
     
     /// 기본 설정 섹션
     private var basicSettingsSection: some View {
@@ -165,9 +69,6 @@ struct SettingsTabView: View {
             }
             
             // 과목 선택
-            NavigationLink(NSLocalizedString(LocalizationKeys.subjectSelection, comment: "")) {
-                SubjectSelectionView()
-            }
             
             // WiFi 연결
             NavigationLink(NSLocalizedString(LocalizationKeys.wifiConnection, comment: "")) {
@@ -196,30 +97,6 @@ struct SettingsTabView: View {
                 .onChange(of: viewModel.notificationsEnabled) { isEnabled in
                     handleNotificationToggle(isEnabled)
                 }
-            
-            // 체육 수업 알림
-            Toggle(NSLocalizedString(LocalizationKeys.peNotification, comment: ""), isOn: $viewModel.physicalEducationAlertEnabled)
-                .onChange(of: viewModel.physicalEducationAlertEnabled) { isEnabled in
-                    handlePhysicalEducationAlertToggle(isEnabled)
-                }
-            
-            // 체육 알림 시간 설정
-            if viewModel.physicalEducationAlertEnabled {
-                DatePicker(
-                    NSLocalizedString(LocalizationKeys.peNotificationTime, comment: ""),
-                    selection: $viewModel.physicalEducationAlertTime,
-                    displayedComponents: .hourAndMinute
-                )
-                .onChange(of: viewModel.physicalEducationAlertTime) { newTime in
-                    viewModel.savePhysicalEducationAlertTime(newTime)
-                    
-                    if viewModel.notificationsEnabled && viewModel.physicalEducationAlertEnabled {
-                        Task {
-                            await NotificationService.shared.schedulePhysicalEducationAlerts()
-                        }
-                    }
-                }
-            }
             
             // 알림 테스트 버튼
             if viewModel.notificationsEnabled {
