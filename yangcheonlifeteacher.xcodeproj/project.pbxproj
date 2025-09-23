@@ -165,7 +165,7 @@
 		094B1ACE2DE2D64C005E29E4 /* Collection+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Collection+Extension.swift"; sourceTree = "<group>"; };
 		094B1ACF2DE2D64C005E29E4 /* Color+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Extension.swift"; sourceTree = "<group>"; };
 		094B1AD02DE2D64C005E29E4 /* View+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View+Extension.swift"; sourceTree = "<group>"; };
-		0969EFEA2C2A7C04002C4F44 /* yangcheonlife.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = yangcheonlife.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0969EFEA2C2A7C04002C4F44 /* yangcheonlifeteacher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = yangcheonlifeteacher.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		0969EFED2C2A7C04002C4F44 /* yangcheonlifeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = yangcheonlifeApp.swift; sourceTree = "<group>"; };
 		0969EFEF2C2A7C04002C4F44 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		0969EFF12C2A7C05002C4F44 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -270,7 +270,7 @@
 			);
 			target = 098ECFC02DE6CC710036C2CE /* yclifeliveactivityExtension */;
 		};
-		098ED01B2DE6D92E0036C2CE /* Exceptions for "yclifeliveactivity" folder in "yangcheonlife" target */ = {
+		098ED01B2DE6D92E0036C2CE /* Exceptions for "yclifeliveactivity" folder in "yangcheonlifeteacher" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				LiveActivityModels.swift,
@@ -278,7 +278,7 @@
 				yclifeliveactivity.swift,
 				yclifeliveactivityLiveActivity.swift,
 			);
-			target = 0969EFE92C2A7C04002C4F44 /* yangcheonlife */;
+			target = 0969EFE92C2A7C04002C4F44 /* yangcheonlifeteacher */;
 		};
 		098ED0352DE747460036C2CE /* Exceptions for "yclifemealwidget" folder in "yclifemealwidgetExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
@@ -296,14 +296,14 @@
 			);
 			target = 098ED0232DE747440036C2CE /* yclifemealwidgetExtension */;
 		};
-		0999C1A32D7FA65B00DDB78D /* Exceptions for "Shared" folder in "yangcheonlife" target */ = {
+		0999C1A32D7FA65B00DDB78D /* Exceptions for "Shared" folder in "yangcheonlifeteacher" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				MealInfo.swift,
 				NeisAPIManager.swift,
 				SharedUserDefaults.swift,
 			);
-			target = 0969EFE92C2A7C04002C4F44 /* yangcheonlife */;
+			target = 0969EFE92C2A7C04002C4F44 /* yangcheonlifeteacher */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -319,7 +319,7 @@
 		09828DFA2D7F484400E5FD95 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				0999C1A32D7FA65B00DDB78D /* Exceptions for "Shared" folder in "yangcheonlife" target */,
+				0999C1A32D7FA65B00DDB78D /* Exceptions for "Shared" folder in "yangcheonlifeteacher" target */,
 				098ECF932DE6C9740036C2CE /* Exceptions for "Shared" folder in "yclifemainwidgetExtension" target */,
 				098ECF972DE6C97C0036C2CE /* Exceptions for "Shared" folder in "yclifelockwidgetExtension" target */,
 				098ECFDC2DE6D1CE0036C2CE /* Exceptions for "Shared" folder in "yclifeliveactivityExtension" target */,
@@ -348,7 +348,7 @@
 		098ECFC42DE6CC710036C2CE /* yclifeliveactivity */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
-				098ED01B2DE6D92E0036C2CE /* Exceptions for "yclifeliveactivity" folder in "yangcheonlife" target */,
+				098ED01B2DE6D92E0036C2CE /* Exceptions for "yclifeliveactivity" folder in "yangcheonlifeteacher" target */,
 				098ECFD42DE6CC720036C2CE /* Exceptions for "yclifeliveactivity" folder in "yclifeliveactivityExtension" target */,
 				0925B2F32DF906F0000D18BB /* Exceptions for "yclifeliveactivity" folder in "NotificationServiceExtension" target */,
 			);
@@ -636,7 +636,7 @@
 		0969EFEB2C2A7C04002C4F44 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				0969EFEA2C2A7C04002C4F44 /* yangcheonlife.app */,
+				0969EFEA2C2A7C04002C4F44 /* yangcheonlifeteacher.app */,
 				098ECF692DE6C2CB0036C2CE /* yclifemainwidgetExtension.appex */,
 				098ECF7F2DE6C3760036C2CE /* yclifelockwidgetExtension.appex */,
 				098ECFC12DE6CC710036C2CE /* yclifeliveactivityExtension.appex */,
@@ -719,9 +719,9 @@
 			productReference = 0925B2D42DF90513000D18BB /* NotificationServiceExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
-		0969EFE92C2A7C04002C4F44 /* yangcheonlife */ = {
+		0969EFE92C2A7C04002C4F44 /* yangcheonlifeteacher */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 0969EFF82C2A7C05002C4F44 /* Build configuration list for PBXNativeTarget "yangcheonlife" */;
+			buildConfigurationList = 0969EFF82C2A7C05002C4F44 /* Build configuration list for PBXNativeTarget "yangcheonlifeteacher" */;
 			buildPhases = (
 				C94A03B3AD0E4DC498FE6C82 /* [CP] Check Pods Manifest.lock */,
 				0969EFE62C2A7C04002C4F44 /* Sources */,
@@ -740,9 +740,9 @@
 				098ED0302DE747460036C2CE /* PBXTargetDependency */,
 				0925B2DA2DF90513000D18BB /* PBXTargetDependency */,
 			);
-			name = yangcheonlife;
+			name = yangcheonlifeteacher;
 			productName = yangcheonlife;
-			productReference = 0969EFEA2C2A7C04002C4F44 /* yangcheonlife.app */;
+			productReference = 0969EFEA2C2A7C04002C4F44 /* yangcheonlifeteacher.app */;
 			productType = "com.apple.product-type.application";
 		};
 		098ECF682DE6C2CB0036C2CE /* yclifemainwidgetExtension */ = {
@@ -863,7 +863,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlife" */;
+			buildConfigurationList = 0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlifeteacher" */;
 			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -879,7 +879,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				0969EFE92C2A7C04002C4F44 /* yangcheonlife */,
+				0969EFE92C2A7C04002C4F44 /* yangcheonlifeteacher */,
 				098ECF682DE6C2CB0036C2CE /* yclifemainwidgetExtension */,
 				098ECF7E2DE6C3760036C2CE /* yclifelockwidgetExtension */,
 				098ECFC02DE6CC710036C2CE /* yclifeliveactivityExtension */,
@@ -1630,7 +1630,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlife" */ = {
+		0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlifeteacher" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0969EFF62C2A7C05002C4F44 /* Debug */,
@@ -1639,7 +1639,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0969EFF82C2A7C05002C4F44 /* Build configuration list for PBXNativeTarget "yangcheonlife" */ = {
+		0969EFF82C2A7C05002C4F44 /* Build configuration list for PBXNativeTarget "yangcheonlifeteacher" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0969EFF92C2A7C05002C4F44 /* Debug */,
