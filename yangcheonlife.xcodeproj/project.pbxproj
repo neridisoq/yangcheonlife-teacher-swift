@@ -70,7 +70,6 @@
 		09ADFC3C2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
 		09ADFC3D2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
 		09ADFC3E2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
-		09ADFC3F2E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
 		09ADFC402E8254F700235C23 /* Teacher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC3A2E8254F700235C23 /* Teacher.swift */; };
 		09ADFC422E82552D00235C23 /* TeacherService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09ADFC412E82552D00235C23 /* TeacherService.swift */; };
 /* End PBXBuildFile section */
@@ -864,7 +863,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlife" */;
+			buildConfigurationList = 0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlifeteacher" */;
 			developmentRegion = ko;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -1040,7 +1039,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				098ECF9C2DE6C9B10036C2CE /* AppConstants.swift in Sources */,
-				09ADFC3F2E8254F700235C23 /* Teacher.swift in Sources */,
 				098ECF9B2DE6C9A00036C2CE /* ScheduleModels.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1632,7 +1630,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlife" */ = {
+		0969EFE52C2A7C04002C4F44 /* Build configuration list for PBXProject "yangcheonlifeteacher" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				0969EFF62C2A7C05002C4F44 /* Debug */,
