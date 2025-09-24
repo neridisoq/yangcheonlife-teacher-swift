@@ -7,8 +7,8 @@ public struct AppConstants {
     
     // MARK: - 앱 정보
     struct App {
-        static let name = "양천고 라이프"
-        static let version = "4.0"
+        static let name = "양천고 라이프T"
+        static let version = "4.1"
         static let bundleIdentifier = "com.helgisnw.yangcheonlifeteacher"
     }
     
@@ -218,7 +218,10 @@ struct LocalizationKeys {
     static let welcomeMessage = "Welcome Message"
     static let setupDescription = "Setup Description"
     static let selectGradeClass = "Select Grade Class"
+    static let selectTeacher = "Select Teacher"
     static let gradeClassRequired = "Grade Class Required"
+    static let teacherRequired = "Teacher Required"
+    static let teacherSelection = "Teacher Selection"
     static let gradeX = "Grade X"
     static let classX = "Class X"
     static let notificationSetup = "Notification Setup"

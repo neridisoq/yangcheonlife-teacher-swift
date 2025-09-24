@@ -110,7 +110,10 @@
 "Welcome Message" = "ヤンチョンライフへようこそ！";
 "Setup Description" = "学校生活をより便利にするために、いくつかの設定を行います。";
 "Select Grade Class" = "学年とクラスを選択してください";
+"Select Teacher" = "先生を選択してください";
 "Grade Class Required" = "時間割と通知機能のために必要です";
+"Teacher Required" = "時間割と通知機能のために必要です";
+"Teacher Selection" = "先生選択";
 "Grade X" = "%d年";
 "Class X" = "%d組";
 "Notification Setup" = "通知設定";

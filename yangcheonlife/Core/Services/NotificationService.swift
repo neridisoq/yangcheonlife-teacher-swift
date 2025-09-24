@@ -248,7 +248,7 @@ class NotificationService: NSObject, ObservableObject {
         
         let content = UNMutableNotificationContent()
         content.title = "테스트 알림"
-        content.body = "양천고 라이프 알림이 정상적으로 작동합니다!"
+        content.body = "양천고 라이프T 알림이 정상적으로 작동합니다!"
         content.sound = .default
         
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 1, repeats: false)

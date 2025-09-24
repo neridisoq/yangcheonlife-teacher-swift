@@ -111,7 +111,10 @@
 "Welcome Message" = "Welcome to Yangcheon Life!";
 "Setup Description" = "Let's go through a few settings to make your school life more convenient.";
 "Select Grade Class" = "Please select your grade and class.";
+"Select Teacher" = "Please select your teacher.";
 "Grade Class Required" = "Required for timetable and notifications.";
+"Teacher Required" = "Required for timetable and notifications.";
+"Teacher Selection" = "Teacher Selection";
 "Grade X" = "Grade %d";
 "Class X" = "Class %d";
 "Notification Setup" = "Notification Setup";

@@ -159,14 +159,18 @@ class WiFiService: NSObject, ObservableObject {
             let grade = roomNumber / 100
             let classNum = roomNumber % 100
             
-            if AppConstants.School.grades.contains(grade) && AppConstants.School.classes.contains(classNum) {
+            if grade > 0 && classNum > 0 && 
+               AppConstants.School.grades.contains(grade) && AppConstants.School.classes.contains(classNum) {
                 return .roomNumber(grade: grade, classNumber: classNum)
             }
         }
         
         // 기본 교실 (현재 학년-반)
         if classroom.contains("T") || classroom.isEmpty {
-            return .regularClassroom(grade: scheduleItem.grade, classNumber: scheduleItem.classNumber)
+            // 0학년 0반이면 WiFi 추천하지 않음
+            if scheduleItem.grade > 0 && scheduleItem.classNumber > 0 {
+                return .regularClassroom(grade: scheduleItem.grade, classNumber: scheduleItem.classNumber)
+            }
         }
         
         // 1, 2학년 특정 과목 특별 처리

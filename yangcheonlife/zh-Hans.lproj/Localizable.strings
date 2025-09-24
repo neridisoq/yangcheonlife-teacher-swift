@@ -111,7 +111,10 @@
 "Welcome Message" = "欢迎使用 Yangcheon Life！";
 "Setup Description" = "我们将进行一些设置以让您的校园生活更加便捷。";
 "Select Grade Class" = "请选择您的年级和班级";
+"Select Teacher" = "请选择您的老师";
 "Grade Class Required" = "课程表和通知功能需要此信息";
+"Teacher Required" = "课程表和通知功能需要此信息";
+"Teacher Selection" = "老师选择";
 "Grade X" = "%d年级";
 "Class X" = "%d班";
 "Notification Setup" = "通知设置";

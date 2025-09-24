@@ -1,4 +1,4 @@
-// InitialSetupView.swift - 초기 설정 뷰
+// InitialSetupView.swift - 초기 설정 뷰 (교사용)
 import SwiftUI
 
 struct InitialSetupView: View {
@@ -8,9 +8,9 @@ struct InitialSetupView: View {
     
     // MARK: - State Properties
     @State private var currentStep = 0
-    @State private var selectedGrade = 1
-    @State private var selectedClass = 1
+    @State private var selectedTeacherId = 0
     @State private var notificationsEnabled = false
+    @StateObject private var teacherService = TeacherService.shared
     
     // MARK: - Private Properties
     private let totalSteps = 3
@@ -67,7 +67,7 @@ struct InitialSetupView: View {
         case 0:
             welcomeStep
         case 1:
-            gradeClassStep
+            teacherSelectionStep
         case 2:
             notificationStep
         default:
@@ -93,42 +93,81 @@ struct InitialSetupView: View {
         }
     }
     
-    /// 학년/반 선택 단계
-    private var gradeClassStep: some View {
+    /// 선생님 선택 단계
+    private var teacherSelectionStep: some View {
         VStack(spacing: 30) {
             VStack(spacing: 8) {
-                Text(NSLocalizedString(LocalizationKeys.selectGradeClass, comment: ""))
+                Text(NSLocalizedString(LocalizationKeys.selectTeacher, comment: ""))
                     .font(.title2)
                     .fontWeight(.bold)
                 
-                Text(NSLocalizedString(LocalizationKeys.gradeClassRequired, comment: ""))
+                Text(NSLocalizedString(LocalizationKeys.teacherRequired, comment: ""))
                     .captionStyle()
             }
             
             VStack(spacing: 20) {
-                VStack(alignment: .leading) {
-                    Text(NSLocalizedString(LocalizationKeys.grade, comment: ""))
-                        .bodyStyle()
-                    
-                    Picker("학년", selection: $selectedGrade) {
-                        ForEach(AppConstants.School.grades, id: \.self) { grade in
-                            Text(String(format: NSLocalizedString(LocalizationKeys.gradeX, comment: ""), grade)).tag(grade)
+                if teacherService.isLoading {
+                    ProgressView("선생님 목록을 불러오는 중...")
+                        .frame(height: 120)
+                } else if teacherService.teachers.isEmpty {
+                    VStack(spacing: 12) {
+                        Image(systemName: "wifi.exclamationmark")
+                            .font(.system(size: 40))
+                            .foregroundColor(.orange)
+                        
+                        Text("선생님 목록을 불러올 수 없습니다")
+                            .font(.headline)
+                        
+                        Text("인터넷 연결을 확인해주세요")
+                            .captionStyle()
+                        
+                        Button("다시 시도") {
+                            Task {
+                                await teacherService.loadTeachers()
+                            }
                         }
+                        .primaryButtonStyle()
                     }
-                    .pickerStyle(SegmentedPickerStyle())
-                }
-                
-                VStack(alignment: .leading) {
-                    Text(NSLocalizedString(LocalizationKeys.classKey, comment: ""))
-                        .bodyStyle()
-                    
-                    Picker("반", selection: $selectedClass) {
-                        ForEach(AppConstants.School.classes, id: \.self) { classNumber in
-                            Text(String(format: NSLocalizedString(LocalizationKeys.classX, comment: ""), classNumber)).tag(classNumber)
-                        }
-                    }
-                    .pickerStyle(WheelPickerStyle())
                     .frame(height: 120)
+                } else {
+                    VStack(alignment: .leading) {
+                        Text(NSLocalizedString(LocalizationKeys.teacherSelection, comment: ""))
+                            .bodyStyle()
+                        
+                        Menu {
+                            ForEach(teacherService.teachers, id: \.id) { teacher in
+                                Button("\(teacher.id) \(teacher.name)T") {
+                                    selectedTeacherId = teacher.id
+                                }
+                            }
+                        } label: {
+                            HStack {
+                                Text(selectedTeacherId == 0 ? "선택해주세요" : {
+                                    if let selectedTeacher = teacherService.teachers.first(where: { $0.id == selectedTeacherId }) {
+                                        return "\(selectedTeacher.id) \(selectedTeacher.name)T"
+                                    } else {
+                                        return "선택해주세요"
+                                    }
+                                }())
+                                    .foregroundColor(selectedTeacherId == 0 ? .secondary : .primary)
+                                Spacer()
+                                Image(systemName: "chevron.down")
+                                    .foregroundColor(.secondary)
+                                    .font(.caption)
+                            }
+                            .padding()
+                            .background(Color(.systemGray6))
+                            .cornerRadius(10)
+                        }
+                        .frame(height: 50)
+                    }
+                }
+            }
+        }
+        .onAppear {
+            if teacherService.teachers.isEmpty {
+                Task {
+                    await teacherService.loadTeachers()
                 }
             }
         }
@@ -192,6 +231,7 @@ struct InitialSetupView: View {
                 }
             }
             .primaryButtonStyle()
+            .disabled(currentStep == 1 && selectedTeacherId == 0)
         }
     }
     
@@ -199,11 +239,17 @@ struct InitialSetupView: View {
     
     /// 설정 완료
     private func completeSetup() {
-        // 설정 저장
-        UserDefaults.standard.set(selectedGrade, forKey: AppConstants.UserDefaultsKeys.defaultGrade)
-        UserDefaults.standard.set(selectedClass, forKey: AppConstants.UserDefaultsKeys.defaultClass)
+        // 설정 저장 (교사용)
+        UserDefaults.standard.set(selectedTeacherId, forKey: AppConstants.UserDefaultsKeys.defaultGrade)
+        UserDefaults.standard.set(1, forKey: AppConstants.UserDefaultsKeys.defaultClass) // 더미 값
         UserDefaults.standard.set(notificationsEnabled, forKey: AppConstants.UserDefaultsKeys.notificationsEnabled)
         UserDefaults.standard.set(true, forKey: AppConstants.UserDefaultsKeys.initialSetupCompleted)
+        
+        // 선택된 선생님 이름 저장
+        if let selectedTeacher = teacherService.teachers.first(where: { $0.id == selectedTeacherId }) {
+            UserDefaults.standard.set(selectedTeacher.name, forKey: AppConstants.UserDefaultsKeys.selectedTeacherName)
+            print("🔍 선생님 저장 성공: \(selectedTeacher.name)")
+        }
         
         // 알림 권한 요청 (필요한 경우)
         if notificationsEnabled {
@@ -211,8 +257,8 @@ struct InitialSetupView: View {
                 let _ = await NotificationService.shared.requestAuthorization()
                 
                 // 시간표 로드 및 알림 설정
-                await ScheduleService.shared.loadSchedule(grade: selectedGrade, classNumber: selectedClass)
-                await ScheduleService.shared.updateNotifications(grade: selectedGrade, classNumber: selectedClass)
+                await ScheduleService.shared.loadSchedule(grade: selectedTeacherId, classNumber: 1)
+                await ScheduleService.shared.updateNotifications(grade: selectedTeacherId, classNumber: 1)
             }
         }
         
@@ -221,7 +267,7 @@ struct InitialSetupView: View {
             showInitialSetup = false
         }
         
-        print("✅ 초기 설정 완료: \(selectedGrade)학년 \(selectedClass)반, 알림: \(notificationsEnabled)")
+        print("✅ 초기 설정 완료: 선생님 ID \(selectedTeacherId), 알림: \(notificationsEnabled)")
     }
 }
 
